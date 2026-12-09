@@ -35,7 +35,7 @@ if [ ! -s "$IMG/video-poster.webp" ]; then
 fi
 if [ ! -s "$VID/how-it-works.mp4" ]; then
   REF="Referer: https://www.thewellness.center/"
-  MASTER=$(curl -fsSL -H "$REF" "$VBASE/playlist.m3u8" || true)
+  MASTER=$(curl -sSL -H "$REF" -A "Mozilla/5.0" "$VBASE/playlist.m3u8" 2>&1 || true)
   AUD=$(printf '%s\n' "$MASTER" | grep -o 'URI="[^"]*aac[^"]*"' | head -1 | sed 's/^URI="//; s/"$//')
   VIDURL=$(printf '%s\n' "$MASTER" | grep -E '^https://.*h264-1920' | head -1)
   [ -n "$VIDURL" ] || VIDURL=$(printf '%s\n' "$MASTER" | grep -E '^https://.*h264' | tail -1)
@@ -52,6 +52,9 @@ if [ ! -s "$VID/how-it-works.mp4" ]; then
     fi
     echo "ffmpeg attempt with '${extra:-none}' failed:"; tail -5 /tmp/ff.log; rm -f "$OUT"
   done
-  [ -s "$OUT" ] || echo "::warning::could not save the video"
+  if [ ! -s "$OUT" ]; then
+    echo "::warning::could not save the video"
+    { echo "master playlist:"; printf '%s\n' "$MASTER" | head -20; echo; echo "ffmpeg:"; ffmpeg -version | head -1; cat /tmp/ff.log; } > tools/video-debug.txt 2>&1
+  fi
 fi
 exit 0
