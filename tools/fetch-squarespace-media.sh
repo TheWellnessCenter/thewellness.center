@@ -34,12 +34,24 @@ if [ ! -s "$IMG/video-poster.webp" ]; then
   curl -fsSL -H "Accept: image/webp,image/*" -o "$IMG/video-poster.webp" "$VBASE/thumbnail" || { echo "::warning::no video poster"; rm -f "$IMG/video-poster.webp"; }
 fi
 if [ ! -s "$VID/how-it-works.mp4" ]; then
-  for p in playlist.m3u8 1920:1080/playlist.m3u8 1280:720/playlist.m3u8; do
-    if ffmpeg -loglevel error -y -i "$VBASE/$p" -c copy -bsf:a aac_adtstoasc -movflags +faststart "$VID/how-it-works.mp4"; then
-      echo "saved video from $p ($(stat -c%s "$VID/how-it-works.mp4") bytes)"; break
+  REF="Referer: https://www.thewellness.center/"
+  MASTER=$(curl -fsSL -H "$REF" "$VBASE/playlist.m3u8" || true)
+  AUD=$(printf '%s\n' "$MASTER" | grep -o 'URI="[^"]*aac[^"]*"' | head -1 | sed 's/^URI="//; s/"$//')
+  VIDURL=$(printf '%s\n' "$MASTER" | grep -E '^https://.*h264-1920' | head -1)
+  [ -n "$VIDURL" ] || VIDURL=$(printf '%s\n' "$MASTER" | grep -E '^https://.*h264' | tail -1)
+  echo "video playlist: ${VIDURL%%\?*}"; echo "audio playlist: ${AUD%%\?*}"
+  ffmpeg -version | head -1
+  OUT="$VID/how-it-works.mp4"
+  for extra in "-extension_picky 0 -allowed_extensions ALL" "-allowed_extensions ALL" ""; do
+    # shellcheck disable=SC2086
+    if ffmpeg -nostdin -loglevel error -y \
+         -headers "$REF"$'\r\n' $extra -i "$VIDURL" \
+         -headers "$REF"$'\r\n' $extra -i "$AUD" \
+         -map 0:v:0 -map 1:a:0 -c copy -bsf:a aac_adtstoasc -movflags +faststart "$OUT" 2> /tmp/ff.log; then
+      echo "saved video ($(stat -c%s "$OUT") bytes) with options: ${extra:-none}"; break
     fi
-    rm -f "$VID/how-it-works.mp4"
+    echo "ffmpeg attempt with '${extra:-none}' failed:"; tail -5 /tmp/ff.log; rm -f "$OUT"
   done
-  [ -s "$VID/how-it-works.mp4" ] || echo "::warning::could not save the video"
+  [ -s "$OUT" ] || echo "::warning::could not save the video"
 fi
 exit 0
