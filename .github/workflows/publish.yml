@@ -22,6 +22,10 @@ jobs:
 
       # One-time copy of images and video from the old Squarespace site.
       # Skips anything already saved in the repo, so it does nothing once done.
+      - name: Install ffmpeg (only while the video still needs saving)
+        if: hashFiles('assets/video/how-it-works.mp4') == ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
       - name: Save media from old Squarespace site
         run: bash tools/fetch-squarespace-media.sh
 

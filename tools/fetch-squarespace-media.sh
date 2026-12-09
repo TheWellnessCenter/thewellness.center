@@ -48,7 +48,7 @@ if [ ! -s "$VID/how-it-works.mp4" ]; then
          -headers "$REF"$'\r\n' $extra -i "$VIDURL" \
          -headers "$REF"$'\r\n' $extra -i "$AUD" \
          -map 0:v:0 -map 1:a:0 -c copy -bsf:a aac_adtstoasc -movflags +faststart "$OUT" 2> /tmp/ff.log; then
-      echo "saved video ($(stat -c%s "$OUT") bytes) with options: ${extra:-none}"; break
+      echo "saved video ($(stat -c%s "$OUT") bytes) with options: ${extra:-none}"; rm -f tools/video-debug.txt; break
     fi
     echo "ffmpeg attempt with '${extra:-none}' failed:"; tail -5 /tmp/ff.log; rm -f "$OUT"
   done
