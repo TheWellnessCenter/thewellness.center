@@ -1,0 +1,14 @@
+master playlist:
+#EXTM3U
+#EXT-X-VERSION:7
+
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",LANGUAGE="eng",NAME="English",AUTOSELECT=YES,DEFAULT=YES,URI="https://video.squarespace-cdn.com/content/v1/61f1903fe7cfed0a497c4ff0/2d2c09cc-a5b9-4064-a83c-1285d703f45f/segments/mpegts-aac-1-eng.m3u8?Expires=1796844482&Signature=YjU1OGMwOWRkZWU5MjY1MTFmMjg1Njk3NmY5NGNmNzI5OWQwNDkyMDVkNjQ1YWJlOWEwYmU4OTkzZDAyYjUwZQ"
+
+#EXT-X-STREAM-INF:BANDWIDTH=2019809,CODECS="avc1.64001e,mp4a.40.2",RESOLUTION=640x360,AUDIO="audio"
+https://video.squarespace-cdn.com/content/v1/61f1903fe7cfed0a497c4ff0/2d2c09cc-a5b9-4064-a83c-1285d703f45f/segments/mpegts-h264-640:360.m3u8?Expires=1796844482&Signature=YjU1OGMwOWRkZWU5MjY1MTFmMjg1Njk3NmY5NGNmNzI5OWQwNDkyMDVkNjQ1YWJlOWEwYmU4OTkzZDAyYjUwZQ
+#EXT-X-STREAM-INF:BANDWIDTH=3889195,CODECS="avc1.640028,mp4a.40.2",RESOLUTION=1920x1080,AUDIO="audio"
+https://video.squarespace-cdn.com/content/v1/61f1903fe7cfed0a497c4ff0/2d2c09cc-a5b9-4064-a83c-1285d703f45f/segments/mpegts-h264-1920:1080.m3u8?Expires=1796844482&Signature=YjU1OGMwOWRkZWU5MjY1MTFmMjg1Njk3NmY5NGNmNzI5OWQwNDkyMDVkNjQ1YWJlOWEwYmU4OTkzZDAyYjUwZQ
+
+ffmpeg:
+tools/fetch-squarespace-media.sh: line 57: ffmpeg: command not found
+tools/fetch-squarespace-media.sh: line 47: ffmpeg: command not found
