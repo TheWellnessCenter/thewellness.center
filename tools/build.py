@@ -97,8 +97,7 @@ home = f'''
 
 <section>
   <div class="wrap" style="max-width:820px;text-align:center">
-    <p class="eyebrow">Our approach</p>
-    <h2>Body, mind and soul, in one connected whole</h2>
+    <h2>Our approach</h2>
     <p class="lede" style="margin:0 auto 18px">Our innovative holistic health and wellness approach is rooted in the unified connection of body, mind, and soul&mdash;promoting complete well-being and vibrant living.</p>
     <p>Through quantum biology coaching, we empower you to engage fully in every aspect of life. We offer a diverse range of Naturopathy services and &ldquo;Individualized Microcurrent Frequency&rdquo; (IMF) program groups, each designed to support your unique path to wellness. Every program group is dedicated to harmonizing and restoring balance within your Bioenergetic Field.</p>
   </div>
@@ -119,8 +118,7 @@ home = f'''
 <section>
   <div class="wrap split rev">
     <div>
-      <p class="eyebrow">In-person and remote options</p>
-      <h2>Wherever you are</h2>
+      <h2>In-person and remote options</h2>
       <p>Our office is conveniently located in the Woodlands, Texas. Can&rsquo;t make it into the office? No worries &ndash; we&rsquo;ve got you covered with teletherapy and remote testing.</p>
       <p><a href="/resources/">How does this work? &rarr;</a></p>
     </div>
@@ -130,13 +128,12 @@ home = f'''
 
 <section class="alt">
   <div class="wrap" style="text-align:center">
-    <p class="eyebrow">Our services</p>
-    <h2>Ways we support your wellness</h2>
+    <h2>Our services</h2>
     <div class="services">
-      <div class="card"><img src="/assets/img/icon_scan.webp" alt="" loading="lazy"><h3>Quantum Body Scan</h3></div>
-      <div class="card"><img src="/assets/img/icon_naturo.webp" alt="" loading="lazy"><h3>Naturopathy</h3></div>
-      <div class="card"><img src="/assets/img/icon_coach.webp" alt="" loading="lazy"><h3>Wellness Coaching</h3></div>
-      <div class="card"><img src="/assets/img/icon_imf.webp" alt="" loading="lazy"><h3>Microcurrent Frequency (IMF) Sessions</h3></div>
+      <div class="card"><img src="/assets/img/icon_scan.webp" alt=""><h3>Quantum Body Scan</h3></div>
+      <div class="card"><img src="/assets/img/icon_naturo.webp" alt=""><h3>Naturopathy</h3></div>
+      <div class="card"><img src="/assets/img/icon_coach.webp" alt=""><h3>Wellness Coaching</h3></div>
+      <div class="card"><img src="/assets/img/icon_imf.webp" alt=""><h3>Microcurrent Frequency (IMF) Sessions</h3></div>
     </div>
     <div style="margin-top:40px;display:flex;justify-content:center">{book_buttons()}</div>
   </div>
@@ -189,8 +186,7 @@ counsel = f'''
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Pastor Christian Moore offers</p>
-    <h2>Counseling sessions</h2>
+    <h2>Pastor Christian Moore offers:</h2>
     <div class="offers">
       <div class="offer"><h3>Couples Counseling</h3><p class="price">$140.00</p>
         <p>A strong marriage lightens life&rsquo;s burdens, while a troubled one can make even simple things feel overwhelming. Marriage isn&rsquo;t the key to happiness in itself, but when it&rsquo;s healthy, it brings stability and ease to everyday life.</p>
@@ -204,8 +200,7 @@ counsel = f'''
 
 <section class="alt">
   <div class="wrap">
-    <p class="eyebrow">Kind words</p>
-    <h2>What people say</h2>
+    <h2>What clients say</h2>
     <div class="quotes">{qhtml}</div>
   </div>
 </section>
@@ -242,8 +237,7 @@ res = f'''
 
 <section class="alt" id="video">
   <div class="wrap" style="max-width:840px">
-    <p class="eyebrow">Video</p>
-    <h2>How It Works: The Science of Frequency Scanning for Your Appointment</h2>
+    <h2>Watch: how a session works</h2>
     <video controls preload="metadata" poster="/assets/img/video-poster.webp">
       <source src="/assets/video/how-it-works.mp4" type="video/mp4">
     </video>
@@ -252,7 +246,7 @@ res = f'''
 
 <section>
   <div class="wrap" style="max-width:840px">
-    <h2>Your questions</h2>
+    <h2>How It Works: The Science of Frequency Scanning for Your Appointment</h2>
     {qa_html}
     <div style="margin-top:34px">{book_buttons()}</div>
   </div>
